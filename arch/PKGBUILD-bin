@@ -1,0 +1,57 @@
+# Maintainer: binary-star-hub <https://github.com/binary-star-hub/RA3ModSdk-Releases>
+pkgname=ra3-modsdk-bin
+pkgver=0.4.0
+pkgrel=1
+pkgdesc='Pure-Rust, zero-unsafe Red Alert 3 MODSDK compiler CLI and GPUI desktop IDE (prebuilt binaries)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/binary-star-hub/RA3ModSdk-Releases'
+license=('MIT')
+provides=('ra3-modsdk')
+conflicts=('ra3-modsdk')
+depends=(
+  'glibc'
+  'gcc-libs'
+  'fontconfig'
+  'freetype2'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'libxcb'
+  'libx11'
+  'wayland'
+  'vulkan-icd-loader'
+  'libglvnd'
+  'hicolor-icon-theme'
+)
+optdepends=(
+  'noto-fonts-cjk: CJK font rendering for the Chinese desktop GUI'
+  'xdg-desktop-portal: native directory/file picker dialogs on Wayland and X11'
+  'vulkan-driver: hardware-accelerated GPUI rendering (e.g. vulkan-radeon, vulkan-intel, nvidia-utils, vulkan-panfrost, vulkan-broadcom)'
+  'mesa: OpenGL/EGL support and software Vulkan fallback (vulkan-swrast)'
+)
+# Release binaries are already stripped by Cargo [profile.release].
+options=('!strip')
+source_x86_64=(
+  "${url}/releases/download/v${pkgver}/ra3-modsdk-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz"
+  "${url}/releases/download/v${pkgver}/ra3-modsdk-gui-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz"
+)
+source_aarch64=(
+  "${url}/releases/download/v${pkgver}/ra3-modsdk-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
+  "${url}/releases/download/v${pkgver}/ra3-modsdk-gui-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
+)
+sha256sums_x86_64=(
+  '6344295d44a9dde768cd8fe0c395b0bb570ca5c01b83bb30e58a4e95a2f9bbc3'
+  'fbdd3931a14fdfbe96127ce913aeb3daac5ab589b22d6a265e90d3abb267568d'
+)
+sha256sums_aarch64=(
+  'e106161d723ee6aaccc221f727dafd967f7d636afd1cec58e6598bf75d80a327'
+  '00ca1c125910a9126bf80938b054a81b74ad0c425b2bc9505c77035c30d23650'
+)
+
+package() {
+  install -Dm755 "${srcdir}/ra3-modsdk" "${pkgdir}/usr/bin/ra3-modsdk"
+  install -Dm755 "${srcdir}/ra3-modsdk-gui" "${pkgdir}/usr/bin/ra3-modsdk-gui"
+  install -Dm644 "${srcdir}/ra3-modsdk-gui.desktop" \
+    "${pkgdir}/usr/share/applications/ra3-modsdk-gui.desktop"
+  install -Dm644 "${srcdir}/ra3-modsdk.svg" \
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/ra3-modsdk.svg"
+}
